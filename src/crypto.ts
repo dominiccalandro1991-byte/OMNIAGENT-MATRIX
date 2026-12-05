@@ -44,7 +44,7 @@ export const Ed25519Provider: SignatureProvider = {
     if (!subtle) return false;
     try {
       const sig = b64ToBytes(signatureB64);
-      return await subtle.verify({ name: "Ed25519" }, publicKey, sig, raw);
+      return await subtle.verify({ name: "Ed25519" }, publicKey, new Uint8Array(sig), new Uint8Array(raw));
     } catch {
       return false;
     }
@@ -52,7 +52,7 @@ export const Ed25519Provider: SignatureProvider = {
   async sign(raw, privateKey) {
     const subtle = globalThis.crypto?.subtle;
     if (!subtle) throw new Error("SERVICE_UNAVAILABLE");
-    const sig = new Uint8Array(await subtle.sign({ name: "Ed25519" }, privateKey, raw));
+    const sig = new Uint8Array(await subtle.sign({ name: "Ed25519" }, privateKey, new Uint8Array(raw)));
     return bytesToB64(sig);
   },
 };

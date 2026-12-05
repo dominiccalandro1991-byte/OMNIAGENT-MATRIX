@@ -1,0 +1,5 @@
+{
+  "name": "OmniAgent Matrix",
+  "description": "Enterprise AI workforce orchestration. Ed25519-gated telemetry. Fail closed.",
+  "requestFramePermissions": []
+}
